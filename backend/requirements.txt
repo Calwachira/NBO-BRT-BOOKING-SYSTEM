@@ -1,0 +1,3 @@
+# Default install: pip install -r requirements.txt
+# See requirements/ for postgres.txt and dev.txt
+-r requirements/base.txt

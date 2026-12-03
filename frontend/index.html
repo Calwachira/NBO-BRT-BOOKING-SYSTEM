@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nairobi BRT – Book your seat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css"></head><body>
+<header><h1>Nairobi <span>BRT</span> booking</h1>
+<form class="find" id="find"><input id="fref" placeholder="Find ticket: BRT-XXXXXX" aria-label="Ticket reference"><button class="ghost" style="color:#fff;border-color:#4b6070">Find</button></form></header>
+<main>
+<div id="flow">
+<h2>Choose your corridor</h2><div class="routes" id="routes"></div>
+<div class="row" style="margin-top:14px;align-items:end">
+ <div class="seg" id="dir" style="flex:0 0 auto"><button data-d="to_cbd" aria-pressed="true">To CBD</button><button data-d="from_cbd" aria-pressed="false">From CBD</button></div>
+ <div><label for="date">Travel date</label><input type="date" id="date"></div></div>
+<div class="row" style="margin-top:10px"><div><label for="board">Board at</label><select id="board"></select></div><div><label for="alight">Get off at</label><select id="alight"></select></div></div>
+
+<h2>Choose your SACCO</h2><div class="routes" id="saccos"><p class="note">Pick a corridor first.</p></div>
+
+<h2>Crowd forecast for the day <span class="note" id="rainNote"></span></h2>
+<div class="bars" id="bars"></div><div class="bars-l"><span>5am</span><span>12pm</span><span>9pm</span></div>
+<p class="note">Predicted by our demand model from time, weekday, rain and payday patterns. Green bars are the easiest rides.</p>
+
+<h2>Pick a departure</h2><div id="deps"><p class="note">Pick a route to see departures.</p></div>
+
+<div id="pay" class="hide"><h2>Passenger details</h2>
+<div class="row"><div><label for="name">Full name</label><input id="name" autocomplete="name"></div>
+<div><label for="phone">M-Pesa phone</label><input id="phone" placeholder="0712345678" inputmode="tel"></div>
+<div style="flex:0 0 110px"><label for="pax">Seats</label><select id="pax"></select></div></div>
+<p class="err" id="err" role="alert"></p><br>
+<button class="btn" id="go">Pay with M-Pesa</button>
+<p class="note">Demo: payment is simulated and no money moves.</p></div>
+</div>
+<div id="ticketBox"></div>
+</main>
+<script src="js/app.js"></script></body></html>
